@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using WEBAPIUSINGSPCRUDAPP.Middleware;
 using WEBAPIUSINGSPCRUDAPP.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,7 +24,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
-
+app.UseMiddleware<IloggerMiddleware>();
 app.MapControllers();
 
 app.Run();
